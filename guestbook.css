@@ -1,0 +1,416 @@
+:root {
+    color-scheme: only light;
+    --cream: #faf7f0;
+    --peach: #F0D4C9;
+    --gold: #C8A24E;
+    --gold-soft: #E6CF98;
+    --ink: #0F0B0A;
+    --text: #4E4338;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--cream);
+}
+
+body {
+    min-height: 100vh;
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.page {
+    width: min(100%, 600px);
+    margin: 0 auto;
+    padding: 36px 20px 90px;
+    text-align: center;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 56px;
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    color: #8A7A5A;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: var(--ink);
+}
+
+.label {
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    padding-left: 0.3em;
+    color: #B38F3E;
+}
+
+.title {
+    margin-top: 18px;
+    font-family: 'Cinzel', 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: clamp(32px, 9vw, 44px);
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+}
+
+.line {
+    display: block;
+    width: 190px;
+    max-width: 60%;
+    height: 1px;
+    margin: 22px auto 44px;
+    background: linear-gradient(90deg, rgba(200, 162, 78, 0), rgba(200, 162, 78, 0.95), rgba(200, 162, 78, 0));
+}
+
+/* Password gate */
+
+.gate {
+    width: min(100%, 420px);
+    margin: 0 auto;
+    padding: 36px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border: 1.5px dashed #D9BC74;
+    border-radius: 36px;
+}
+
+.gate[hidden],
+.messages[hidden] {
+    display: none;
+}
+
+.field {
+    width: 100%;
+    padding: 20px;
+    border: 1.5px solid var(--gold-soft);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.28);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    text-align: center;
+    color: var(--text);
+}
+
+.field::placeholder {
+    color: #968E84;
+}
+
+.field:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.button {
+    padding: 20px;
+    border: none;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 0.28em;
+    cursor: pointer;
+    transition: background 0.3s ease, opacity 0.3s ease;
+}
+
+.button:hover {
+    background: #2B2421;
+}
+
+.button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.notice {
+    min-height: 24px;
+    font-size: 19px;
+    font-style: italic;
+    color: #9B3D36;
+}
+
+/* Messages */
+
+.count {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 13px;
+    letter-spacing: 0.24em;
+    color: #8A7A5A;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0 36px;
+}
+
+.small-button {
+    padding: 13px 22px;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.small-button:hover {
+    background: var(--ink);
+    color: var(--cream);
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: start;
+}
+
+.card {
+    padding: 16px 18px 18px;
+    border: 1px solid rgba(200, 162, 78, 0.38);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 18px -14px rgba(70, 48, 38, 0.4);
+}
+
+.card-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.card-avatar {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--peach);
+    color: #6B4D32;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1;
+}
+
+.card-who {
+    flex: 1;
+    min-width: 0;
+}
+
+.card-name {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+
+.card-time {
+    margin-top: 2px;
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    color: #8A7A5A;
+}
+
+.card-message {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(200, 162, 78, 0.25);
+    font-size: 17.5px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--text);
+}
+
+.empty {
+    padding: 30px 10px;
+    font-size: 19px;
+    font-style: italic;
+    text-align: center;
+    color: #8A7A5A;
+}
+
+/* Confetti: the same soft pieces as the invitation's send animation */
+
+.send-confetti {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+/* Welcome note for the couple */
+
+.welcome {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(255, 250, 236, 0.82);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.welcome[hidden] {
+    display: none;
+}
+
+.welcome.show {
+    opacity: 1;
+}
+
+.welcome-card {
+    width: min(100%, 440px);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    padding: 36px 26px 30px;
+    text-align: center;
+    border: 1.5px dashed #D9BC74;
+    border-radius: 36px;
+    background: #FFFDF6;
+    box-shadow: 0 28px 60px -30px rgba(70, 48, 38, 0.45);
+    opacity: 0;
+    transform: translateY(26px) scale(0.96);
+    transition: opacity 0.8s ease 0.15s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+.welcome.show .welcome-card {
+    opacity: 1;
+    transform: none;
+}
+
+.welcome-card:focus {
+    outline: none;
+}
+
+.welcome-label {
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    padding-left: 0.3em;
+    color: #B38F3E;
+}
+
+.welcome-title {
+    margin-top: 14px;
+    font-family: 'Cinzel', 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: clamp(22px, 6vw, 28px);
+    line-height: 1.35;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+}
+
+.welcome-line {
+    margin: 18px auto 22px;
+}
+
+.welcome-text {
+    font-size: 20px;
+    line-height: 1.6;
+    color: var(--text);
+}
+
+.welcome-text-ar {
+    margin-top: 14px;
+    font-size: 21px;
+    line-height: 1.9;
+}
+
+.welcome-ok {
+    margin-top: 28px;
+    width: 100%;
+}
+
+/* Messages arrive one under another */
+
+.card.enter {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+    animation: cardIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cardIn {
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.messages.reveal .count,
+.messages.reveal .actions {
+    animation: softIn 0.9s ease both;
+}
+
+@keyframes softIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome,
+    .welcome-card {
+        transition: none;
+    }
+
+    .card.enter,
+    .messages.reveal .count,
+    .messages.reveal .actions {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}

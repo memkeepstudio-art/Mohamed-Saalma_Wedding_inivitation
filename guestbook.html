@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="color-scheme" content="only light">
+    <meta name="supported-color-schemes" content="light">
+    <meta name="theme-color" content="#FFFAEC">
+    <title>Guest Book | Mohamed &amp; Salma</title>
+
+    <link rel="icon" href="assets/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="guestbook.css">
+</head>
+
+<body>
+
+    <main class="page">
+
+        <a class="back-link" href="index.html">&larr; BACK TO THE INVITATION</a>
+
+        <p class="label">GUEST BOOK</p>
+        <h1 class="title">Your Messages</h1>
+        <i class="line" aria-hidden="true"></i>
+
+        <!-- Password gate -->
+        <form class="gate" id="gateForm">
+
+            <label class="sr-only" for="password">Password</label>
+            <input class="field" id="password" type="password"
+                   placeholder="Password" autocomplete="current-password" required>
+
+            <button class="button" id="unlockButton" type="submit">OPEN GUEST BOOK</button>
+
+            <p class="notice" id="gateNotice" role="status" aria-live="polite"></p>
+
+        </form>
+
+        <!-- Messages (shown after the password is accepted and the welcome note is closed) -->
+        <section class="messages" id="messagesSection" hidden>
+
+            <p class="count" id="count"></p>
+
+            <div class="actions">
+                <button class="small-button" id="refreshButton" type="button">REFRESH</button>
+                <button class="small-button" id="backupButton" type="button">DOWNLOAD BACKUP</button>
+            </div>
+
+            <div class="list" id="list"></div>
+
+        </section>
+
+    </main>
+
+    <!-- Welcome note for the couple (opens right after the password is accepted) -->
+    <div class="welcome" id="welcome" hidden>
+        <div class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" tabindex="-1">
+
+            <p class="welcome-label">WITH ALL OUR LOVE</p>
+            <h2 class="welcome-title" id="welcomeTitle">Congratulations, Mohamed &amp; Salma</h2>
+            <i class="line welcome-line" aria-hidden="true"></i>
+
+            <p class="welcome-text">
+                Every word waiting for you here was written with love by the people who adore you.
+                May your home be filled with love and mercy, and may these messages stay with you
+                for all the years to come.
+            </p>
+
+            <p class="welcome-text welcome-text-ar" lang="ar" dir="rtl">
+                مبروك يا محمد وسلمى! كل كلمة هنا اتكتبت بحب من ناس بتحبكم.
+                ربنا يجعل بيتكم مليان مودة ورحمة، وتفضل رسايلهم ذكرى حلوة معاكم العمر كله.
+            </p>
+
+            <button class="button welcome-ok" id="welcomeOk" type="button">Thank You</button>
+
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="guestbook.js"></script>
+
+</body>
+</html>
