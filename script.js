@@ -378,9 +378,9 @@ function launchSendConfetti() {
 
 const revealTargets = [
     ".hero-label", ".hero .rule", ".couple", ".hero-invite", ".hero-forever",
-    ".hero-day", ".hero-date", ".hero-venue", ".hero-chapter", ".scroll-down",
+    ".hero-day", ".hero-date", ".hero-time", ".hero-venue", ".hero-chapter", ".scroll-down",
     ".verse-note", ".verse-bismillah", ".verse-text", ".verse-ref", ".verse-listen",
-    ".cd-label", ".cd-title", ".cd-item", ".cd-date",
+    ".cd-label", ".cd-title", ".cd-item", ".cd-date", ".cd-time",
     ".venue-label", ".venue-name", ".venue-city", ".venue-photo", ".venue-button",
     ".gb-label", ".gb-title", ".gb-line", ".gb-card",
     ".ft-names", ".ft-line", ".ft-created", ".ft-brand", ".ft-social li", ".ft-phone"
